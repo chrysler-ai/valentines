@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 36px;
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .message {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background-color: #e74c3c;
+            color: white;
+            min-width: 120px;
+        }
+
+        #yesBtn:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.98);
+        }
+
+        #noBtn {
+            background-color: #95a5a6;
+            color: white;
+            min-width: 120px;
+            position: relative;
+        }
+
+        #noBtn:hover {
+            background-color: #7f8c8d;
+        }
+
+        .success-message {
+            display: none;
+            color: #e74c3c;
+            font-size: 24px;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .emoji-rain {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+        }
+
+        .decoration1 {
+            top: 20px;
+            left: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .decoration2 {
+            top: 30px;
+            right: 20px;
+            animation: float 5s ease-in-out infinite 0.5s;
+        }
+
+        .decoration3 {
+            bottom: 20px;
+            left: 30px;
+            animation: float 6s ease-in-out infinite 1s;
+        }
+
+        .decoration4 {
+            bottom: 20px;
+            right: 30px;
+            animation: float 4.5s ease-in-out infinite 1.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration decoration1">💕</div>
+        <div class="decoration decoration2">💖</div>
+        <div class="decoration decoration3">💗</div>
+        <div class="decoration decoration4">💝</div>
+
+        <div class="hearts">💕 💖 💕</div>
+        <h1>Will You Be My Valentine?</h1>
+        <p class="message">I would love to take you out on a special date. Will you say yes?</p>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <p>🎉 Yay! You made me the happiest! 💖</p>
+            <p style="font-size: 18px; margin-top: 15px;">Let's plan something amazing together! 🌹</p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const successMessage = document.getElementById('successMessage');
+        const container = document.querySelector('.container');
+
+        // Yes button click
+        yesBtn.addEventListener('click', () => {
+            successMessage.classList.add('show');
+            noBtn.style.display = 'none';
+            yesBtn.textContent = 'Yes! 💕';
+            yesBtn.disabled = true;
+            createEmojiRain();
+        });
+
+        // No button - move away on hover or mouse enter
+        noBtn.addEventListener('mouseenter', () => {
+            moveNoButton();
+        });
+
+        // Also move on click attempt
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function moveNoButton() {
+            const randomX = Math.random() * 300 - 150;
+            const randomY = Math.random() * 300 - 150;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Create emoji rain animation
+        function createEmojiRain() {
+            const emojis = ['💕', '💖', '💗', '💝', '✨', '🌹'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-rain';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * window.innerWidth + 'px';
+                    emoji.style.top = '-30px';
+                    emoji.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(emoji);
+
+                    setTimeout(() => emoji.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
